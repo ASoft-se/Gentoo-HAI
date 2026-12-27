@@ -4,8 +4,11 @@ cat /proc/cmdline
 
 if [ "$(hostname)" == "livecd" ] && (tty | grep -q -e tty1\$ -e ttyS0\$)
 then
-  # NetworkManager should pick up and apply this change
+  # NetworkManager watches hostname file for changes, but it's a mess, don't trust it
   echo hostname=gtestinst > /etc/conf.d/hostname
+  # https://bugs.gentoo.org/965526
+  hostname gtestinst
+  echo gtestinst > /etc/hostname
   setterm -blank 0 2>/dev/null
   #IF NOT SET_PASS is set then the password will be "password"
   SET_PASS=${SET_PASS:-password}
